@@ -1,0 +1,15 @@
+name: colmap
+root: null                         # <scene>/{images*, transforms.json | opencv_cameras.json, sparse/0}
+index_path: null                   # {scene: {"context": [...], "target": [...]}}
+camera_file: opencv_cameras.json   # transforms.json | opencv_cameras.json | images.bin
+image_dir: images_undistort        # images_4 | images_8 | images_undistort
+image_dir_per_scene: {}            # {scene: image_dir}, overrides image_dir for the listed scenes
+load_points: true                  # load COLMAP points (sparse/0) seen by the context views
+normalization: camera              # camera | point | none
+resize: rescale                    # rescale | crop
+input_image_shape: [544, 960]      # [H, W]
+near: 0.01
+far: 500.0
+min_num_points: 1000
+min_scene_bbox: -5
+max_scene_bbox: 5

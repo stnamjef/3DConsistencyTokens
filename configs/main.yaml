@@ -1,0 +1,20 @@
+defaults:
+  - dataset: colmap
+  - model: consistency_tokens
+  - _self_
+  - evaluation: dl3dv_544x960
+
+seed: 111_123
+ckpt: null       # model state_dict (.pt)
+max_scenes: 0    # 0: all
+chunk_size: 8    # target views rendered and scored at once
+save_images: false  # save rendered target views to <output_dir>/images/<scene>/*.png
+epa: null          # pose-free: align the target cameras (YoNoSplat EPA), e.g. {steps: 100, lr: 1e-4}
+output_dir: outputs/${hydra:runtime.choices.evaluation}
+
+data_loader:
+  num_workers: 1
+
+hydra:
+  run:
+    dir: ${output_dir}

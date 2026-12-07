@@ -1,0 +1,24 @@
+# @package _global_
+# DL3DV unposed (YoNoSplat protocol): 140 scenes, 6 / 12 / 24 context views, 8 targets, 224x224, EPA on the target cameras
+
+defaults:
+  - override /dataset: colmap
+  - override /model: consistency_tokens_unposed
+
+seed: 0
+
+epa:  # epa=null to evaluate without it
+  steps: 100
+  lr: 1e-4
+
+dataset:
+  root: null  # set with dataset.root=<path>
+  index_path: assets/dl3dv/ctx_6v_tgt_8v.json
+  camera_file: transforms.json
+  image_dir: images_8
+  load_points: false
+  normalization: none
+  resize: crop
+  input_image_shape: [224, 224]
+  near: 0.01
+  far: 10.0

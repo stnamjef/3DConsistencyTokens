@@ -1,0 +1,24 @@
+# @package _global_
+# DL3DV posed (YoNoSplat protocol, GT cameras + COLMAP points): 6 / 12 / 24 context views, 8 targets, 224x224
+
+defaults:
+  - override /dataset: colmap
+  - override /model: consistency_tokens
+
+# Head settings of the YoNoSplat-protocol model (dl3dv_224x224.pt), without the DA3 backbone
+model:
+  enable_checkpoint: false
+  sh_degree: 0
+  opacity_degree: 0
+
+dataset:
+  root: null  # set with dataset.root=<path>
+  index_path: assets/dl3dv/ctx_6v_tgt_8v.json
+  camera_file: transforms.json
+  image_dir: images_8
+  load_points: true
+  normalization: point
+  resize: crop
+  input_image_shape: [224, 224]
+  near: 0.01
+  far: 10.0

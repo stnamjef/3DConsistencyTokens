@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Training run artifacts
+outputs/
+wandb/
+lightning_logs/
+checkpoints/
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.safetensors
+
+# Pretrained weights (large or symlinked)
+pretrained_weights/*
+!pretrained_weights/.gitkeep
+
+# Datasets / cached data
+*.torch
+*.npy
+*.npz
+*.h5
+*.lmdb/
+
+# Hydra / experiment outputs
+multirun/
+.hydra/
+
+# OS / misc
+*.log
+*.tmp
+.cache/

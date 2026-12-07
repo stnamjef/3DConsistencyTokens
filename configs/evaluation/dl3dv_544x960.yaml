@@ -1,0 +1,18 @@
+# @package _global_
+# DL3DV posed (MVP protocol): 140 scenes, k-means context views (16 / 32 / 64 / 128), every 8th frame as target, 544x960
+
+defaults:
+  - override /dataset: colmap
+  - override /model: consistency_tokens
+
+dataset:
+  root: null  # set with dataset.root=<path>
+  index_path: assets/dl3dv/kmeans_32v.json
+  camera_file: opencv_cameras.json
+  image_dir: images_undistort
+  load_points: true
+  normalization: camera
+  resize: rescale
+  input_image_shape: [544, 960]
+  near: 0.01
+  far: 500.0

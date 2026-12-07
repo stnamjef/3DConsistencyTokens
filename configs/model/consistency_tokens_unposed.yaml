@@ -1,0 +1,23 @@
+defaults:
+  - consistency_tokens
+  - _self_
+
+name: consistency_tokens_unposed
+enable_checkpoint: false
+sh_degree: 0
+opacity_degree: 0
+
+# Frozen DA3 backbone: context cameras + point cloud
+backbone:
+  name: da3
+  model_name: da3-giant
+  img_size: 504               # input width resized to this (height: aspect, multiple of patch_size)
+  patch_size: 14
+  point_color: input          # input: input images (nearest) | resized: resized images (bicubic)
+  depth_stride: 2             # unproject every 2nd pixel
+  conf_drop_ratio: 0.05       # drop the 5% least confident points
+  normalization: point        # point: median point / 90th-percentile radius 1 | camera: mean camera / max camera distance 1
+  min_scene_bbox: -5.0
+  max_scene_bbox: 5.0
+  point_sample_ratio: 0.05    # x 1/sqrt(V_context)
+  target_align: sim3          # sim3: full Sim3 | scale: centering + least-squares scale

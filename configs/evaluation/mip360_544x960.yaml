@@ -1,0 +1,26 @@
+# @package _global_
+# Mip-NeRF 360 posed (MVP protocol): 9 scenes (7 at 128v), uniform 32 / 64 / 128 context views, every 8th frame as target, 544x960
+# Image folder: the smallest one at least 960x544 (images_4 outdoor, images_2 indoor)
+
+defaults:
+  - override /dataset: colmap
+  - override /model: consistency_tokens
+
+dataset:
+  root: null  # set with dataset.root=<path>
+  index_path: assets/mip360/uniform_32v.json
+  camera_file: images.bin
+  image_dir: images_4
+  image_dir_per_scene:
+    bonsai: images_2
+    counter: images_2
+    kitchen: images_2
+    room: images_2
+  load_points: true
+  normalization: camera
+  resize: crop
+  input_image_shape: [544, 960]
+  near: 0.01
+  far: 500.0
+  min_scene_bbox: -100
+  max_scene_bbox: 100

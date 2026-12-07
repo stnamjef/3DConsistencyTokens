@@ -1,0 +1,54 @@
+name: consistency_tokens
+
+# Serialization
+order: hilbert
+grid_size: 1e-2
+
+# Transformer
+img_in_dim: 12
+img_patch_size: 16
+img_num_registers: 4
+pnt_in_dim: 6
+pnt_patch_size: 8
+pnt_num_registers: 4
+embed_dim: 768
+num_heads: 12
+depth: 12
+enable_dpt_head: true
+enable_checkpoint: true
+attention_block_modes:
+  - self
+  - self
+  - self
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-bicross
+  - self-cross
+mv_attention_block_indices:
+  - 3
+  - 6
+  - 9
+dpt_block_indices:
+  - 5
+  - 8
+  - 11
+dpt_out_channels:
+  - 256
+  - 512
+  - 1024
+dpt_scale_factors:   # per-tap upsample [shallowest, ..., deepest]; must form a 2x geometric progression
+  - 4
+  - 2
+  - 1
+
+# Gaussian Head
+sh_degree: 2
+opacity_degree: 2
+scale_max: -1.2
+scale_bias: -6.9
+opacity_bias: -2.0
