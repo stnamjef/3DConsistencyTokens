@@ -1,8 +1,7 @@
 <div align="center">
 <h1>3D Consistency Tokens: Explicit Geometric Anchors for Feedforward 3D Gaussian Splatting</h1>
 
-<!-- TODO: replace # and coming_soon with the arXiv ID once the paper is announced -->
-<a href="#"><img src="https://img.shields.io/badge/arXiv-coming_soon-b31b1b" alt="arXiv"></a>
+<a href="https://arxiv.org/abs/2612.09874"><img src="https://img.shields.io/badge/arXiv-2612.09874-b31b1b" alt="arXiv"></a>
 <a href="https://stnamjef.github.io/3DConsistencyTokens/"><img src="https://img.shields.io/badge/Project_Page-green" alt="Project Page"></a>
 <a href="https://huggingface.co/stnamjef/3DConsistencyTokens"><img src="https://img.shields.io/badge/Hugging_Face-Checkpoints-yellow" alt="Hugging Face"></a>
 
